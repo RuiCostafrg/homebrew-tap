@@ -1,25 +1,25 @@
 class TsCrap < Formula
   desc "Source-aware CRAP scores for TypeScript functions"
   homepage "https://github.com/RuiCostafrg/typescript-crap"
-  version "3.0.0"
+  version "3.0.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.0/ts-crap-aarch64-apple-darwin.tar.xz"
-      sha256 "0e28a83c8ba6d36c85d96b0dda80eace6809dae304c7715ecb5a99abca420739"
+      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.1/ts-crap-aarch64-apple-darwin.tar.xz"
+      sha256 "32e0f1d9f06cd2929f0fdb78b3629252f368cf8d6c17c8d69e5a02ccff462d2e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.0/ts-crap-x86_64-apple-darwin.tar.xz"
-      sha256 "1b6a7f845321384fc1901c23f62dc945734b6cbdee989da899b0ae8dd5134973"
+      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.1/ts-crap-x86_64-apple-darwin.tar.xz"
+      sha256 "7564bb118c4f885a9e6ff7b609fab31d28da8324d1e30c36d3e3094c80ebe8d9"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.0/ts-crap-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "93ef9c8948362af952b0703c3c6506ec820cf17059f43f95fea921d86fdf16c0"
+      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.1/ts-crap-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "debb1cba9486aa890f7a579d3826d8848704b6188fea65337c900a9194bdca18"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.0/ts-crap-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "e2c07939eb22d1b18606e8e2face104ac5ea243e27373750ba405af667d6fb53"
+      url "https://github.com/RuiCostafrg/typescript-crap/releases/download/v3.0.1/ts-crap-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "3f1758f968efc20324aff950618623b19169fa09d43e8c3bc83d4f349a67b7c9"
     end
   end
   license "MIT"
