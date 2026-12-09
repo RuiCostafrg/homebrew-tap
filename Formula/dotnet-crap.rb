@@ -1,25 +1,25 @@
 class DotnetCrap < Formula
   desc "C# callable complexity and source-bound CRAP quality gates"
   homepage "https://github.com/RuiCostafrg/dotnet-crap"
-  version "2.1.0"
+  version "2.2.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.1.0/dotnet-crap-aarch64-apple-darwin.tar.xz"
-      sha256 "84366c747db541cdc7e98c4deee59b4032b025555f2e92f9249a8c1ab62bfde9"
+      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.2.0/dotnet-crap-aarch64-apple-darwin.tar.xz"
+      sha256 "0c25327031e09f7ef7c5d7a3a90b0df187feac67a733b3fe5a2ba9f3f838d8fc"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.1.0/dotnet-crap-x86_64-apple-darwin.tar.xz"
-      sha256 "7c35eafe0a019c76d1582935450f6d2c3899d5b1cb312bc2f6e45b53c933e940"
+      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.2.0/dotnet-crap-x86_64-apple-darwin.tar.xz"
+      sha256 "52616e360bd5c4d1040fdeedc88b194678b74a548d583418a8eed50e32ac6e2b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.1.0/dotnet-crap-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "c0a5d8e4f5c1bcfa1543df73118d79a6f06fe5f71afd1a3b35e8229cee5dc1c7"
+      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.2.0/dotnet-crap-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "3fcc9815cdc747496ee0e486a291b57588cdf6c440c94be86a6730a8638daa93"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.1.0/dotnet-crap-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "995ca2d2ca1a8f74856c352cc4fe050501c97fc5cfd1dbb2de55a434eff9da3b"
+      url "https://github.com/RuiCostafrg/dotnet-crap/releases/download/v2.2.0/dotnet-crap-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "0205eb02072f2d641386b595c8b535c0a4de3df16902e17be2b47e586f30e2cc"
     end
   end
   license "MIT"
