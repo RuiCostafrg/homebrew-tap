@@ -1,5 +1,14 @@
 # Homebrew tap
 
+<details>
+<summary>Meet the Workshop mascot 🐾</summary>
+
+![Illustrated brindle Workshop dog, homebrew-tap mascot](docs/workshop-mascot.gif)
+
+[More project mascots at Rui’s Workshop](https://rui-dog-portfolio.joseruiacosta.chatgpt.site).
+
+</details>
+
 Prebuilt command-line tools maintained by [RuiCostafrg](https://github.com/RuiCostafrg).
 
 ## ts-crap
