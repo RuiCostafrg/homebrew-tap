@@ -4,10 +4,10 @@ permissions:
   contents: read
 jobs:
   workflows:
-    if: >-
+    if: &trusted_tap_run >-
       github.repository == 'RuiCostafrg/homebrew-tap' &&
       (github.actor_id == '35194998' ||
-       (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/releases/ts-crap-v')))
+       (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/releases/ts-crap-v') || startsWith(github.ref, 'refs/heads/releases/dotnet-crap-v') || startsWith(github.ref, 'refs/heads/releases/oximut-v'))))
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
@@ -22,7 +22,7 @@ jobs:
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint"
-      - run: ruby -c Formula/ts-crap.rb
+      - run: for formula in Formula/*.rb; do ruby -c "$formula"; done
   install:
     needs: workflows
     runs-on: ${{ matrix.runner }}
@@ -48,3 +48,57 @@ jobs:
           brew install RuiCostafrg/tap/ts-crap
           ts-crap --version
           ts-crap --help
+          # dotnet-crap is added by its first verified sync PR.
+          if [[ -f "$tap_dir/Formula/dotnet-crap.rb" ]]; then
+            brew install RuiCostafrg/tap/dotnet-crap
+            dotnet-crap --version
+            dotnet-crap --help
+          fi
+
+  install-oximut:
+    needs: workflows
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS 15 is the macOS release Oximut supports.
+        runner: [macos-15, ubuntu-24.04]
+    env:
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install and test the exact proposed Oximut formula
+        if: hashFiles('Formula/oximut.rb') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          brew tap --custom-remote RuiCostafrg/tap "$GITHUB_WORKSPACE"
+          brew install RuiCostafrg/tap/oximut
+          brew test RuiCostafrg/tap/oximut
+          oximut --version
+  pdd:
+    if: *trusted_tap_run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        id: tools
+        with:
+          path: ~/.cache/pdd-tools
+          key: pdd-linux-x64-${{ hashFiles('scripts/setup-pdd.sh') }}
+      - run: bash scripts/setup-pdd.sh
+        env:
+          CACHE_HIT: ${{ steps.tools.outputs.cache-hit }}
+      - run: bash scripts/prove.sh
