@@ -1,3 +1,5 @@
+![homebrew-tap banner](assets/readme-banner.svg)
+
 # Homebrew tap
 
 Install [RuiCostafrg’s](https://github.com/RuiCostafrg) prebuilt developer tools on
