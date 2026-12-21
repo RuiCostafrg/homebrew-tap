@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   workflows:
-    if: >-
+    if: &trusted_tap_run >-
       github.repository == 'RuiCostafrg/homebrew-tap' &&
       (github.actor_id == '35194998' ||
        (github.actor == 'github-actions[bot]' && github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/releases/ts-crap-v') || startsWith(github.ref, 'refs/heads/releases/dotnet-crap-v') || startsWith(github.ref, 'refs/heads/releases/oximut-v'))))
@@ -84,6 +84,7 @@ jobs:
           brew test RuiCostafrg/tap/oximut
           oximut --version
   pdd:
+    if: *trusted_tap_run
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
