@@ -1,15 +1,15 @@
 class Oximut < Formula
   desc "Rust/Oxc mutation testing with a Vitest adapter"
   homepage "https://github.com/RuiCostafrg/oximut"
-  version "2.3.0"
+  version "2.3.1"
   license "MIT"
 
   # Each platform installs its own validated prefix and the matching Node
   # runtime. Linux x86-64, Linux arm64 and macOS on Apple silicon are released.
   on_linux do
     on_intel do
-      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.0/oximut-2.3.0-linux-x64-prefix.tar.gz"
-      sha256 "9f8c160e3be834ec382322aee03604bf995caea9ffb80aa4431446d75bd8016b"
+      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.1/oximut-2.3.1-linux-x64-prefix.tar.gz"
+      sha256 "10961a0b44eac875e8f00fbc20ecb1d3f03e5bc6f9efa759b1dd7564d2b2f357"
 
       resource "node-runtime" do
         url "https://nodejs.org/dist/v26.3.1/node-v26.3.1-linux-x64.tar.xz"
@@ -17,8 +17,8 @@ class Oximut < Formula
       end
     end
     on_arm do
-      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.0/oximut-2.3.0-linux-arm64-prefix.tar.gz"
-      sha256 "f1f0a5276ee046d89d205365b676b08142156677a7ff3af8c60b873c70f8bc33"
+      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.1/oximut-2.3.1-linux-arm64-prefix.tar.gz"
+      sha256 "512ad3527ca91b60d77b6466fa10d8e297c1bca3d55a1a6c9eb7c25a31ba2527"
 
       resource "node-runtime" do
         url "https://nodejs.org/dist/v26.3.1/node-v26.3.1-linux-arm64.tar.xz"
@@ -29,8 +29,8 @@ class Oximut < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.0/oximut-2.3.0-darwin-arm64-prefix.tar.gz"
-      sha256 "86cff898f0a561aed1048b2f1b836249993dbaecc4088df478d1160b1c416989"
+      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.1/oximut-2.3.1-darwin-arm64-prefix.tar.gz"
+      sha256 "fe32244ea07b2b63d050230d2fb6fffc604cc656aab8a19f475b1c90ff9b60f9"
 
       resource "node-runtime" do
         url "https://nodejs.org/dist/v26.3.1/node-v26.3.1-darwin-arm64.tar.xz"
@@ -40,17 +40,17 @@ class Oximut < Formula
     on_intel do
       # There is no Intel macOS prefix. Point at the arm64 one only so the
       # formula loads; `install` stops with an explanation before using it.
-      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.0/oximut-2.3.0-darwin-arm64-prefix.tar.gz"
-      sha256 "86cff898f0a561aed1048b2f1b836249993dbaecc4088df478d1160b1c416989"
+      url "https://github.com/RuiCostafrg/oximut/releases/download/v2.3.1/oximut-2.3.1-darwin-arm64-prefix.tar.gz"
+      sha256 "fe32244ea07b2b63d050230d2fb6fffc604cc656aab8a19f475b1c90ff9b60f9"
     end
   end
 
   depends_on "python@3.13"
 
   BINARY_SHA256 = {
-    "linux-x64"    => "65051ff8b594aee2cf52e2526f37f9f72c299c169b74943e84c38b74c9f56d6f",
-    "linux-arm64"  => "1c9797ac2a1d02904250cefb4a3e0dc0c22b98d89dc75bb9a093e13bd0c6aaee",
-    "darwin-arm64" => "b6d9d2bcc9a21ff5a1e16cc2da7f78d9ee52019725fe3cbeb404b182c639721c",
+    "linux-x64"    => "9f4aaae8f763c927299c659d4a57098bd0fefd80f661c5606b07f559ae54d56b",
+    "linux-arm64"  => "d69e11bcbf714898033b8b483ed6d72e123b0f3f209d2bc6006d40ee77ac67d9",
+    "darwin-arm64" => "24ce796c861bb0e6dbe476f555003c38d90bc12a1e9f409a2e4bf897f4d65aa8",
   }.freeze
 
   # Preserve the exact native binary and npm tree; no strip, rebuild or npm ci.
@@ -89,7 +89,7 @@ class Oximut < Formula
   end
 
   test do
-    assert_match "2.3.0", shell_output("#{bin}/oximut --version")
+    assert_match "2.3.1", shell_output("#{bin}/oximut --version")
     assert_match "--source", shell_output("#{bin}/oximut --help")
     (testpath/"package.json").write '{"type":"module"}'
     (testpath/"vitest.config.mjs").write 'export default { test: { include: ["subject.test.js"] } };'
