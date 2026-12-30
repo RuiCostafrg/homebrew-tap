@@ -7,7 +7,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = ["linux-x64", "linux-arm64", "darwin-arm64", "darwin-x64"]
-REPOS = {"ts-crap": "typescript-crap", "dotnet-crap": "dotnet-crap", "oximut": "oximut"}
+REPOS = {"ts-crap": "typescript-crap", "dotnet-crap": "dotnet-crap", "oximut": "oximut", "rmut": "rmut"}
 
 
 def replay(formula, host):
@@ -35,9 +35,15 @@ def render(value):
 
 def extract(formula):
     kind = formula.stem
-    hosts = HOSTS if kind == "oximut" else [HOSTS[i] for i in (2, 3, 1, 0)]
+    hosts = HOSTS if kind in ("oximut", "rmut") else [HOSTS[i] for i in (2, 3, 1, 0)]
     rows = [replay(formula, host) for host in hosts]
     version, = {row["version"] for row in rows}
+    if kind == "rmut":
+        # One package holds the engines for all systems.
+        url = f"https://github.com/RuiCostafrg/rmut/releases/download/v{version}/Rmut.{version}.nupkg"
+        if any(row["url"] != url or row["sha256"] != rows[0]["sha256"] for row in rows):
+            raise ValueError("rmut: expected the same release package on every host")
+        return f"onePackageOk {render(hosts)}"
     base = f"https://github.com/RuiCostafrg/{REPOS[kind]}/releases/download/v{version}/{kind}-"
     targets, nodes = [], []
     for host, row in zip(hosts, rows):

@@ -58,7 +58,7 @@ load ARGV.fetch(0)
 formula = Formula.formula
 if formula.const_defined?(:BINARY_SHA256)
   formula.record("digests", formula.const_get(:BINARY_SHA256))
-else
+elsif formula.method_defined?(:target_triple)
   formula.record("triple", formula.new.target_triple)
 end
 puts JSON.generate(formula.metadata)
