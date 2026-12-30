@@ -25,6 +25,7 @@ class Formula
     def homepage(*) = nil
     def license(*) = nil
     def depends_on(*) = nil
+    def uses_from_macos(*) = nil
     def skip_clean(*) = nil
     def test(*) = nil
     def on_linux = (yield if OS.linux?)
