@@ -25,6 +25,7 @@ class Formula
     def homepage(*) = nil
     def license(*) = nil
     def depends_on(*) = nil
+    def uses_from_macos(*) = nil
     def skip_clean(*) = nil
     def test(*) = nil
     def on_linux = (yield if OS.linux?)
@@ -58,7 +59,7 @@ load ARGV.fetch(0)
 formula = Formula.formula
 if formula.const_defined?(:BINARY_SHA256)
   formula.record("digests", formula.const_get(:BINARY_SHA256))
-else
+elsif formula.method_defined?(:target_triple)
   formula.record("triple", formula.new.target_triple)
 end
 puts JSON.generate(formula.metadata)

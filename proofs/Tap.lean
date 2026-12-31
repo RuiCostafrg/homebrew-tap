@@ -7,6 +7,7 @@ def oximutOk (prefixes node : Rows) (digests : List String) : Bool :=
   prefixes.map Prod.snd == platforms ++ ["darwin-arm64"] &&
   node == platforms.zip platforms && digests == ["darwin-arm64", "linux-arm64", "linux-x64"]
 def crapOk (targets : List String) : Bool := targets == triples
+def onePackageOk (hosts : List String) : Bool := hosts == platforms ++ ["darwin-x64"]
 
 inductive Gate where | intelMac | missingPrefix | wrongNode | wrongNpm | wrongDigest
   deriving BEq, DecidableEq, Repr

@@ -11,6 +11,7 @@ below it. You only need one formula to get started.
 | Find complex TypeScript functions with low coverage | [ts-crap](#ts-crap) | Apple silicon, Intel | arm64, x64 |
 | Rank C# methods by complexity and coverage | [dotnet-crap](#dotnet-crap) | Apple silicon, Intel | arm64, x64 |
 | Check whether Vitest catches changes in JavaScript or TypeScript | [oximut](#oximut) | Apple silicon | arm64, x64 |
+| Check whether xUnit tests catch changes in C# | [rmut](#rmut) | Apple silicon, Intel | arm64, x64 |
 
 Use [Homebrew](https://docs.brew.sh/Taps) and the fully qualified names below.
 There is no separate `brew tap` step. The Linux formulas use glibc.
@@ -61,6 +62,18 @@ silicon. There is **no Intel Mac build** of Oximut.
 
 [Formula](Formula/oximut.rb) · [Compatibility](https://github.com/RuiCostafrg/oximut/blob/main/docs/compatibility.md) · [StrykerJS comparisons](https://github.com/RuiCostafrg/oximut#performance)
 
+## rmut
+
+```sh
+brew install RuiCostafrg/tap/rmut
+rmut --help
+```
+
+Rmut runs your xUnit tests, so it needs the .NET 10 SDK. It uses the `dotnet` on
+your PATH, and the formula doesn't install one. The Linux build requires glibc 2.35+.
+
+[Source and usage](https://github.com/RuiCostafrg/rmut)
+
 ## Which install method?
 
 | Choose | When |
@@ -89,8 +102,9 @@ An upstream release and a merged tap update are separate events.
 <details>
 <summary>How updates are verified</summary>
 
-The [CRAP sync](.github/workflows/sync.yml) and
-[Oximut sync](.github/workflows/sync-oximut.yml) check hourly or on manual
+The [CRAP sync](.github/workflows/sync.yml), the
+[Oximut sync](.github/workflows/sync-oximut.yml) and the
+[Rmut sync](.github/workflows/sync-rmut.yml) check hourly or on manual
 dispatch. They check stable releases and verify provenance against the
 source workflow, tag and commit. An already-open update is a no-op.
 
