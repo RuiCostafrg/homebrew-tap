@@ -1,9 +1,9 @@
 class Rmut < Formula
   desc "Mutation testing for C# projects"
   homepage "https://github.com/RuiCostafrg/rmut"
-  url "https://github.com/RuiCostafrg/rmut/releases/download/v0.1.1/Rmut.0.1.1.nupkg"
-  version "0.1.1"
-  sha256 "ef37e5512ade80e9cb21e160f70ddae2c655e8dd403c0b798775e097305794ac"
+  url "https://github.com/RuiCostafrg/rmut/releases/download/v0.2.0/Rmut.0.2.0.nupkg"
+  version "0.2.0"
+  sha256 "df47267441342816d1a0a9e6328a44b06c8fa7dd3056b1b214e0530d74ef3c91"
   license "MIT"
 
   depends_on "dotnet@10" => :test
